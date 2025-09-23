@@ -1,3 +1,7 @@
 /dataset
 /_dump
 /venv
+.env
+/__pycache__
+/models
+/alerts
