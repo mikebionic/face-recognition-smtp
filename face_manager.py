@@ -1,8 +1,3 @@
-"""
-Face Manager Module
-Handles face detection, recognition, and training
-"""
-
 import cv2
 import numpy as np
 import json
@@ -26,7 +21,6 @@ class FaceManager:
         self.load_model()
     
     def load_model(self):
-        """Load the trained model and people database"""
         if self.config.MODEL_PATH.exists() and self.config.PEOPLE_DB_PATH.exists():
             try:
                 self.recognizer.read(str(self.config.MODEL_PATH))
@@ -35,7 +29,6 @@ class FaceManager:
                 print(f"Warning: Could not load existing model: {e}")
     
     def get_registered_people(self) -> List[str]:
-        """Get list of all registered people"""
         if not self.config.PEOPLE_DB_PATH.exists():
             return []
         
@@ -47,7 +40,6 @@ class FaceManager:
             return []
     
     def get_person_id(self, name: str) -> int:
-        """Get or create a person ID for the given name"""
         people = self.get_people_database()
         
         if name not in people:
@@ -60,7 +52,6 @@ class FaceManager:
         return people[name]
     
     def get_people_database(self) -> dict:
-        """Load the people database"""
         if not self.config.PEOPLE_DB_PATH.exists():
             return {}
         
@@ -71,12 +62,10 @@ class FaceManager:
             return {}
     
     def save_people_database(self, people: dict):
-        """Save the people database"""
         with open(self.config.PEOPLE_DB_PATH, 'w') as f:
             json.dump(people, f, indent=2)
     
     def capture_face_sample(self, frame: np.ndarray, name: str, sample_index: int) -> bool:
-        """Capture a face sample from the frame"""
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         faces = self.face_cascade.detectMultiScale(
             gray,
@@ -105,7 +94,6 @@ class FaceManager:
         return True
     
     def train_model(self):
-        """Train the face recognition model with all available data"""
         faces = []
         labels = []
         
@@ -144,10 +132,6 @@ class FaceManager:
         return True
     
     def recognize_faces(self, frame: np.ndarray) -> List[Tuple[int, int, int, int, str, float]]:
-        """
-        Recognize faces in the frame
-        Returns: List of (x, y, w, h, name, confidence) tuples
-        """
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         faces = self.face_cascade.detectMultiScale(
             gray,
@@ -177,7 +161,7 @@ class FaceManager:
                 # Convert confidence to percentage (lower is better for LBPH)
                 confidence_percent = 100 - confidence
                 
-                if confidence < (100 - self.config.CONFIDENCE_THRESHOLD):
+                if confidence < self.config.CONFIDENCE_THRESHOLD:
                     name = id_to_name.get(person_id, "Unknown")
                 else:
                     name = "Unknown"
@@ -192,7 +176,6 @@ class FaceManager:
         return results
     
     def remove_person(self, name: str) -> bool:
-        """Remove a person from the system"""
         people_db = self.get_people_database()
         
         if name not in people_db:

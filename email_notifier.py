@@ -1,8 +1,3 @@
-"""
-Email Notifier Module
-Handles sending email alerts with attachments
-"""
-
 import smtplib
 import os
 from email.mime.text import MIMEText
@@ -15,14 +10,11 @@ from datetime import datetime
 from config import Config
 
 
-class EmailNotifier:
-    """Handles email notifications for security alerts"""
-    
+class EmailNotifier:    
     def __init__(self):
         self.config = Config()
     
     def validate_config(self) -> bool:
-        """Validate email configuration"""
         if not self.config.validate_email_config():
             print("Warning: Email configuration incomplete. Alerts will not be sent.")
             print("Please check your .env file for email settings.")
@@ -30,15 +22,6 @@ class EmailNotifier:
         return True
     
     def send_alert(self, image_path: str) -> bool:
-        """
-        Send security alert email with image attachment
-        
-        Args:
-            image_path: Path to the image file to attach
-            
-        Returns:
-            bool: True if email sent successfully, False otherwise
-        """
         if not self.validate_config():
             return False
         
@@ -86,7 +69,6 @@ This is an automated security alert from your face recognition system.
             return False
     
     def _attach_image(self, msg: MIMEMultipart, image_path: str):
-        """Attach image file to email message"""
         try:
             with open(image_path, "rb") as attachment:
                 part = MIMEBase('application', 'octet-stream')
@@ -106,7 +88,6 @@ This is an automated security alert from your face recognition system.
             print(f"Warning: Could not attach image {image_path}: {e}")
     
     def test_email_config(self) -> bool:
-        """Test email configuration by sending a test message"""
         if not self.validate_config():
             return False
         
