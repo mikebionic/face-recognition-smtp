@@ -1,21 +1,5 @@
 # Face Recognition SMTP app
 
-Setting up dev environment:
-
-```bash
-python3 -m venv venv
-source venv/bin/activate
-pip3 install -r requirements.txt
-```
-
-Test camera:
-```bash
-python3 cam_test.py
-```
-
-
-A clean, maintainable Python-based face recognition system for security monitoring with email alerts.
-
 ## Features
 
 ✅ Unlimited users - No hardcoded user limits  
@@ -26,30 +10,14 @@ A clean, maintainable Python-based face recognition system for security monitori
 ✅ Professional email alerts - With image attachments  
 ✅ Modular design - Clean, maintainable code structure  
 
-2. **Install dependencies**:
-```bash
-pip install -r requirements.txt
-```
-
-3. **Set up configuration**:
-```bash
-cp .env.template .env
-# Edit .env with your email credentials and settings
-```
-
-4. **Download Haar Cascade file** (if not using OpenCV's built-in):
-   - Place `haarcascade_frontalface_default.xml` in the `data/` directory
-   - Or the system will use
-
-
-
-This is a professional face recognition system that can detect and recognize faces, sending email alerts when unknown persons are detected. Here's how to use it:
 
 ## Setup
 
 1. **Install Dependencies**
 ```bash
-pip install opencv-python opencv-contrib-python pillow python-dotenv numpy
+python3 -m venv venv
+source venv/bin/activate
+pip3 install -r requirements.txt
 ```
 
 2. **Configure Environment**
@@ -84,15 +52,6 @@ The system is designed to be robust and professional, with features like:
 - Performance optimization through frame skipping
 - Modular design for easy customization
 - Comprehensive error handling
-
-Would you like me to explain any specific part in more detail or help you with the setup process?
-
-
-
-
---
-
-
 
 # Face Recognition System Usage Guide
 
